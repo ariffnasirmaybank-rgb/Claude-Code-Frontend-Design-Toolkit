@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Insurance — Maybank</title>
+  <meta name="description" content="Comprehensive car insurance protection for every journey — from fender benders to total loss. Backed by Etiqa, available exclusively through Maybank." />
+  <style>
+    /* ── MOCK HEADER ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #fff; }
+    .floating-header {
+      position: fixed; top: 0; left: 0; right: 0; height: 60px;
+      background: #1A3263; display: flex; align-items: center;
+      padding: 0 24px; z-index: 999; gap: 16px;
+    }
+    .floating-header .logo {
+      font-size: 20px; font-weight: 900; color: #FFC600; letter-spacing: -0.5px;
+    }
+    .floating-header nav { display: flex; gap: 20px; margin-left: auto; }
+    .floating-header nav a {
+      font-size: 13px; color: rgba(255,255,255,0.80); text-decoration: none;
+      font-weight: 500;
+    }
+    .floating-header nav a:hover { color: #FFC600; }
+    .main { padding-top: 60px; }
+
+    /* ── MOCK FOOTER ── */
+    .site-footer {
+      background: #111827; padding: 40px 24px; margin-top: 0;
+    }
+    .site-footer .footer-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 32px;
+    }
+    .site-footer h4 { color: #FFC600; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .site-footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .site-footer ul li a { font-size: 13px; color: rgba(255,255,255,0.65); text-decoration: none; }
+    .site-footer ul li a:hover { color: #FFC600; }
+    .site-footer .footer-bottom {
+      max-width: 1160px; margin: 32px auto 0;
+      border-top: 1px solid rgba(255,255,255,0.10); padding-top: 20px;
+      font-size: 12px; color: rgba(255,255,255,0.40);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOCK FLOATING HEADER -->
+<header class="floating-header">
+  <div class="logo">Maybank</div>
+  <nav>
+    <a href="#">Personal</a>
+    <a href="#">Business</a>
+    <a href="#">Investment</a>
+    <a href="#">Insurance</a>
+    <a href="#">MAE App</a>
+    <a href="#">Maybank2u</a>
+  </nav>
+</header>
+
+<main class="main">
+
+<!-- ============================================================
+     BEGIN: car-insurance.ftl content
+     ============================================================ -->
+
+<style>
+  /* ────────────────────────────────────────────────────────────
+     DESIGN TOKENS — Maybank brand palette
+     ──────────────────────────────────────────────────────────── */
+  :root {
+    --mkb-yellow:         #FFC600;
+    --mkb-yellow-hover:   #E6B200;
+    --mkb-navy:           #1A3263;
+    --mkb-white:          #FFFFFF;
+    --mkb-off-white:      #F7F8FA;
+    --mkb-border:         #E0E4EC;
+    --mkb-text-primary:   #1A1A1A;
+    --mkb-text-secondary: #5A6275;
+    --mkb-text-muted:     #8A93A6;
+    --mkb-red:            #D0021B;
+    --mkb-green:          #1A7F4B;
+    --content-max:        1160px;
+    --card-radius:        12px;
+    --font-sans:          'Helvetica Neue', Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .mkb-page {
+    font-family: var(--font-sans);
+    color: var(--mkb-text-primary);
+    background: var(--mkb-white);
+    line-height: 1.6;
+  }
+
+  .mkb-page a { text-decoration: none; }
+  .mkb-page img { max-width: 100%; display: block; }
+  .mkb-page ul { list-style: none; }
+
+  .content-wrapper {
+    width: inherit;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* HERO */
+  section.landing-banner { display: block; width: 100%; }
+
+  @media only screen and (min-width: 1100px) {
+    section.landing-banner { padding-top: 65px; }
+  }
+
+  .mkb-hero .banner-new {
+    width: 100%; overflow: hidden;
+    background: var(--mkb-navy);
+    position: relative; height: 450px;
+  }
+
+  @media only screen and (min-width: 1100px) {
+    .mkb-hero .banner-new { height: 450px; margin-top: -1px; }
+  }
+
+  .mkb-hero .overlay-new {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65); z-index: 1;
+  }
+
+  .mkb-hero .banner-new img {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center; display: block;
+  }
+
+  .mkb-hero .banner-new img.mob-hide { display: block; }
+  .mkb-hero .banner-new img.mob-show { display: none; }
+
+  @media only screen and (max-width: 1099px) {
+    .mkb-hero .banner-new img.mob-hide { display: none; }
+    .mkb-hero .banner-new img.mob-show { display: block; }
+  }
+
+  .mkb-hero .text-banner {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2; color: var(--mkb-white);
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 260px;
+    padding: 0; box-sizing: border-box;
+  }
+
+  .mkb-hero-left {
+    flex: 1; min-width: 0;
+    animation: mkbFadeUp 0.6s ease both;
+    animation-delay: 0.1s;
+  }
+
+  .mkb-hero-left h1 {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800; line-height: 1.2;
+    color: var(--mkb-white); margin: 0 0 10px 0; white-space: nowrap;
+  }
+
+  .mkb-hero-left p {
+    font-size: 14px; color: rgba(255,255,255,0.80);
+    margin-bottom: 24px; max-width: 480px;
+  }
+
+  .mkb-hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+  .mkb-hero-right {
+    display: flex; flex-direction: column;
+    align-items: flex-end; gap: 12px; flex-shrink: 0;
+    animation: mkbFadeUp 0.6s ease both; animation-delay: 0.25s;
+  }
+
+  .mkb-hero-right-top { display: flex; align-items: stretch; }
+
+  .mkb-hero-promo {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #ffc600; color: #000000;
+    font-size: 14px; font-weight: 700;
+    padding: 0 20px;
+    min-height: calc(clamp(22px, 3vw, 50px) * 1.2);
+    border-radius: 4px; white-space: nowrap;
+    text-decoration: none; cursor: pointer; border: none;
+    font-family: var(--font-sans); flex-shrink: 0;
+    box-sizing: border-box; letter-spacing: 0.01em;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .mkb-hero-promo:hover {
+    box-shadow: 0 0 0 4px rgba(255,198,0,0.40), 0 0 20px rgba(255,198,0,0.30);
+    color: #000000;
+  }
+
+  .mkb-type-toggle { display: inline-flex; gap: 8px; }
+
+  .mkb-type-toggle a {
+    display: inline-flex; align-items: center;
+    padding: 9px 20px; font-size: 13px; font-weight: 600;
+    color: var(--mkb-yellow); background: transparent;
+    border: 1.5px solid var(--mkb-yellow); border-radius: 4px;
+    white-space: nowrap; text-decoration: none;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .mkb-type-toggle a:not(.active):hover { transform: scale(1.05); }
+
+  .mkb-type-toggle a.active { background: var(--mkb-yellow); color: #1A1A1A; }
+
+  .mkb-btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--mkb-yellow); color: #000000;
+    font-size: 14px; font-weight: 700; padding: 12px 28px;
+    border-radius: 4px; border: none; cursor: pointer;
+    white-space: nowrap; text-decoration: none;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .mkb-btn-primary:hover { transform: scale(1.05); color: #000000; }
+
+  .mkb-btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--mkb-yellow);
+    font-size: 14px; font-weight: 700; padding: 11px 28px;
+    border-radius: 4px; border: 1.5px solid var(--mkb-yellow);
+    cursor: pointer; white-space: nowrap; text-decoration: none;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .mkb-btn-outline:hover { transform: scale(1.05); color: var(--mkb-yellow); }
+
+  /* PRIMARY TAB BAR */
+  .mkb-primary-tabs-wrapper {
+    background: var(--mkb-white);
+    position: sticky; top: 60px; z-index: 90;
+    padding-top: 40px;
+    animation: mkbFadeIn 0.5s ease both; animation-delay: 0.4s;
+  }
+
+  .mkb-primary-tabs-wrapper .content-wrapper {
+    position: relative; width: auto; max-width: 1160px;
+    padding: 0 20px; margin: 0 auto;
+  }
+
+  .outer-tab-buttons {
+    display: flex; justify-content: flex-start;
+    overflow-x: auto; scrollbar-width: none;
+  }
+
+  .outer-tab-buttons::-webkit-scrollbar { display: none; }
+
+  .mkb-tab-btn {
+    flex-shrink: 0; width: 224px;
+    display: flex; gap: 10px; flex-direction: row;
+    align-items: center; justify-content: center;
+    padding: 25px 15px; font-size: 14px; font-weight: 500;
+    color: #1A1A1A; background: transparent;
+    border-left: 1px solid transparent;
+    border-right: 1px solid transparent;
+    border-bottom: 1px solid #d9d9d9;
+    border-top: none; border-radius: 5px 5px 0 0;
+    cursor: pointer; white-space: nowrap; user-select: none;
+    line-height: 1; font-family: var(--font-sans);
+  }
+
+  .mkb-tab-btn:hover { color: var(--mkb-navy); }
+
+  .mkb-tab-btn.active {
+    position: relative; background: #fff; color: #1A1A1A;
+    font-weight: 700; z-index: 9; border-color: #bfbfbf;
+    border-bottom-color: transparent;
+  }
+
+  .mkb-tab-btn.active::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; background-color: #ffc600;
+    border-radius: 5px 5px 0 0; display: block;
+  }
+
+  /* TAB PANELS */
+  #mkb-page-content {
+    position: relative; width: auto; max-width: 1160px;
+    padding: 0 20px; margin: 0 auto;
+    animation: mkbFadeUp 0.6s ease both; animation-delay: 0.5s;
+  }
+
+  .mkb-tab-panel { display: none; }
+  .mkb-tab-panel.active { display: block; }
+
+  /* PANEL LAYOUT */
+  .mkb-panel-layout { display: flex; align-items: flex-start; min-height: 520px; }
+
+  .mkb-sub-nav {
+    width: 200px; flex-shrink: 0; background: var(--mkb-white);
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 27px 0; position: sticky; top: 117px;
+    align-self: flex-start; min-height: 480px;
+  }
+
+  .mkb-sub-nav-btn {
+    padding: 20px; font-size: 14px; background: #f4f4f4;
+    color: #1A1A1A; border: none; text-align: left;
+    border-radius: 0; width: 100%; height: 60px;
+    border-left: 3px solid transparent; cursor: pointer;
+    font-family: var(--font-sans);
+  }
+
+  .mkb-sub-nav-btn:hover { color: var(--mkb-navy); background: #ebebeb; }
+
+  .mkb-sub-nav-btn.active {
+    background: #fff; color: var(--mkb-navy);
+    font-weight: 600; border-left-color: var(--mkb-yellow);
+  }
+
+  .mkb-sub-content { flex: 1; min-width: 0; padding: 36px 36px 60px; }
+  .mkb-sub-panel { display: none; }
+  .mkb-sub-panel.active { display: block; }
+
+  .mkb-full-panel { background: var(--mkb-off-white); padding: 40px 0 60px; }
+
+  /* SECTION HEADER */
+  .mkb-section-header { margin-bottom: 28px; }
+
+  .mkb-section-header h2 {
+    font-size: clamp(19px, 2.5vw, 24px); font-weight: 700;
+    color: #1A1A1A; margin-bottom: 8px;
+  }
+
+  .mkb-section-header p {
+    font-size: 14px; color: #1A1A1A; max-width: 620px; line-height: 1.6;
+  }
+
+  /* INFO CARDS */
+  .mkb-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+  }
+
+  .mkb-info-card {
+    background: var(--mkb-white); border: 1px solid var(--mkb-border);
+    border-radius: var(--card-radius); padding: 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mkb-info-card:hover {
+    border-left: 3px solid var(--mkb-yellow);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(26,50,99,0.12);
+  }
+
+  .mkb-card-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: #EEF2FF; display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+
+  .mkb-card-icon.excl { background: #FFF3F4; }
+  .mkb-card-body h3 { font-size: 14px; font-weight: 700; color: #1A1A1A; margin-bottom: 5px; }
+  .mkb-card-body p  { font-size: 13px; color: #1A1A1A; line-height: 1.55; }
+
+  /* COVERAGE TABLE */
+  .mkb-table-wrapper {
+    overflow-x: auto; border-radius: var(--card-radius);
+    border: 1px solid var(--mkb-border); background: var(--mkb-white);
+  }
+
+  .mkb-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+
+  .mkb-table thead th {
+    background: var(--mkb-navy); color: var(--mkb-white);
+    padding: 13px 18px; text-align: left; font-weight: 600;
+    font-size: 12.5px; letter-spacing: 0.03em;
+  }
+
+  .mkb-table thead th:first-child { width: 48px; }
+  .mkb-table tbody tr { border-bottom: 1px solid var(--mkb-border); }
+  .mkb-table tbody tr:last-child { border-bottom: none; }
+  .mkb-table tbody tr:hover { background: var(--mkb-off-white); }
+  .mkb-table td { padding: 14px 18px; vertical-align: top; }
+  .mkb-table td:first-child { font-size: 18px; }
+  .mkb-table td:nth-child(2) { font-weight: 600; color: #1A1A1A; }
+
+  /* KEY BENEFITS */
+  .mkb-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+  }
+
+  .mkb-benefit-card {
+    background: var(--mkb-white); border: 1px solid var(--mkb-border);
+    border-radius: var(--card-radius); border-top: 3px solid var(--mkb-yellow);
+    padding: 22px 20px;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mkb-benefit-card:hover {
+    border-left: 3px solid var(--mkb-yellow);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(26,50,99,0.12);
+  }
+
+  .mkb-benefit-icon { font-size: 26px; margin-bottom: 12px; }
+  .mkb-benefit-card h3 { font-size: 14px; font-weight: 700; color: #1A1A1A; margin-bottom: 6px; }
+  .mkb-benefit-card p  { font-size: 13px; color: #1A1A1A; line-height: 1.6; }
+
+  /* ADD-ONS */
+  .mkb-badge {
+    display: inline-block; background: #E8F7EF; color: var(--mkb-green);
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+    border-radius: 20px; margin-top: 4px;
+  }
+
+  .mkb-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+  }
+
+  .mkb-profile-card {
+    background: var(--mkb-white); border: 1px solid var(--mkb-border);
+    border-radius: var(--card-radius); padding: 22px 18px;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mkb-profile-card:hover {
+    border-left: 3px solid var(--mkb-yellow);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(26,50,99,0.12);
+  }
+
+  .mkb-profile-icon { font-size: 28px; margin-bottom: 12px; }
+  .mkb-profile-card h3  { font-size: 14px; font-weight: 700; color: #1A1A1A; margin-bottom: 4px; }
+  .mkb-profile-desc     { font-size: 12.5px; color: #1A1A1A; margin-bottom: 12px; }
+  .mkb-rec-label        { font-size: 10.5px; font-weight: 700; color: #1A1A1A; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .mkb-rec-tags         { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mkb-rec-tag          { background: #EEF2FF; color: var(--mkb-navy); font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+
+  /* DRIVE LESS — cashback tiers */
+  .mkb-cashback-tiers {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px;
+  }
+
+  .mkb-cashback-card {
+    background: var(--mkb-white); border: 1px solid var(--mkb-border);
+    border-radius: var(--card-radius); padding: 28px 20px;
+    text-align: center; position: relative; overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mkb-cashback-card.highlight { border-color: var(--mkb-yellow); background: #FFFBEA; }
+
+  .mkb-cashback-card.highlight::after {
+    content: 'Maximum Savings'; position: absolute;
+    top: 12px; right: 12px; background: var(--mkb-yellow);
+    color: #1A1A1A; font-size: 10px; font-weight: 700;
+    padding: 3px 8px; border-radius: 20px;
+  }
+
+  .mkb-cashback-card:hover {
+    border-left: 3px solid var(--mkb-yellow);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(26,50,99,0.12);
+  }
+
+  .mkb-cashback-pct { font-size: 48px; font-weight: 800; color: #1A1A1A; line-height: 1; margin-bottom: 4px; }
+  .mkb-cashback-label { font-size: 12px; font-weight: 700; color: #1A1A1A; letter-spacing: 0.05em; margin-bottom: 14px; text-transform: uppercase; }
+
+  .mkb-cashback-range {
+    display: inline-block; font-size: 11.5px; font-weight: 600;
+    padding: 5px 12px; border-radius: 20px;
+  }
+
+  .mkb-cashback-range.t30 { background: #EAF3DE; color: #3B6D11; }
+  .mkb-cashback-range.t20 { background: #E6F1FB; color: #185FA5; }
+  .mkb-cashback-range.t10 { background: #FAEEDA; color: #854F0B; }
+
+  /* ACTIVATION STEPS */
+  .mkb-act-steps { margin-top: 24px; background: var(--mkb-off-white); border-radius: 8px; padding: 18px 20px; }
+  .mkb-act-label { font-size: 11px; font-weight: 700; color: #1A1A1A; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+  .mkb-act-list { display: flex; flex-wrap: nowrap; gap: 0; align-items: flex-start; }
+
+  .mkb-act-step {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; flex: 1; gap: 8px; position: relative;
+  }
+
+  .mkb-act-step:not(:last-child)::after {
+    content: '→'; color: var(--mkb-yellow); font-size: 18px; font-weight: 700;
+    position: absolute; right: -12px; top: 4px; z-index: 1;
+  }
+
+  .mkb-act-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--mkb-yellow); color: #1A1A1A; font-size: 12px;
+    font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  .mkb-act-text { font-size: 12px; color: #1A1A1A; line-height: 1.4; max-width: 100%; }
+
+  @media (max-width: 700px) {
+    .mkb-act-list { flex-direction: column; gap: 12px; flex-wrap: nowrap; }
+    .mkb-act-step { flex-direction: row; align-items: flex-start; text-align: left; flex: none; gap: 12px; }
+    .mkb-act-step:not(:last-child)::after { content: none; }
+    .mkb-act-num { flex-shrink: 0; margin-top: 1px; }
+    .mkb-act-text { font-size: 13px; padding-top: 4px; }
+  }
+
+  /* CALCULATOR */
+  .mkb-c-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    background: var(--mkb-white); border: 1px solid var(--mkb-border);
+    border-radius: var(--card-radius); overflow: hidden;
+  }
+
+  .mkb-c-left { padding: 28px 32px; }
+
+  .mkb-c-right {
+    padding: 28px 32px; background: var(--mkb-off-white);
+    border-left: 1px solid var(--mkb-border);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .mkb-c-label { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #1A1A1A; margin: 0 0 6px; }
+  .mkb-c-input-wrap { position: relative; margin-bottom: 20px; }
+
+  .mkb-c-prefix {
+    position: absolute; left: 12px; top: 50%;
+    transform: translateY(-50%); font-size: 13px;
+    color: #666; pointer-events: none; z-index: 1;
+  }
+
+  .mkb-c-input-wrap input[type="text"] {
+    width: 100%; box-sizing: border-box; padding: 10px 12px;
+    font-size: 15px; border: 1.5px solid var(--mkb-border);
+    border-radius: 4px; font-family: var(--font-sans);
+    color: #1A1A1A; outline: none;
+  }
+
+  .mkb-c-input-wrap input[type="text"]:focus { border-color: #1A1A1A; }
+  .mkb-c-input-wrap.has-prefix input[type="text"] { padding-left: 38px; }
+
+  .mkb-c-tier-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; padding: 4px 12px;
+    border-radius: 20px; margin-bottom: 16px;
+  }
+
+  .mkb-c-tier-pill.t30 { background: #EAF3DE; color: #3B6D11; }
+  .mkb-c-tier-pill.t20 { background: #E6F1FB; color: #185FA5; }
+  .mkb-c-tier-pill.t10 { background: #FAEEDA; color: #854F0B; }
+  .mkb-c-tier-pill.t0  { background: #F0F0F0; color: #666; }
+
+  .mkb-c-result-num { font-size: 42px; font-weight: 800; color: var(--mkb-navy); line-height: 1; margin: 4px 0 2px; }
+  .mkb-c-result-sub { font-size: 13px; color: #666; margin-bottom: 0; }
+  .mkb-c-divider { border: none; border-top: 1px solid var(--mkb-border); margin: 18px 0; }
+  .mkb-c-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+  .mkb-c-row span:first-child { color: #666; }
+  .mkb-c-row span:last-child  { font-weight: 600; color: #1A1A1A; }
+  .mkb-c-empty { font-size: 14px; color: #666; line-height: 1.6; }
+
+  @media (max-width: 700px) {
+    .mkb-c-wrap { grid-template-columns: 1fr; }
+    .mkb-c-right { border-left: none; border-top: 1px solid var(--mkb-border); }
+  }
+
+  /* APPLY NOW CTA */
+  .mkb-cta-section { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+  @property --mkb-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  @keyframes mkbSpin { to { --mkb-angle: 360deg; } }
+  @keyframes mkbSparklePop { 0%, 100% { transform: scale(0); opacity: 0; } 50% { transform: scale(1); opacity: 1; } }
+
+  .mkb-cta-wrap {
+    position: relative; display: inline-flex; padding: 3px; border-radius: 40px;
+    background: conic-gradient(from var(--mkb-angle), #FFD700, #FF6B6B, #C084FC, #60A5FA, #34D399, #FFD700);
+    animation: mkbSpin 3s linear infinite;
+  }
+
+  .mkb-cta-wrap::after {
+    content: ''; position: absolute; inset: -2px; border-radius: 42px;
+    background: conic-gradient(from var(--mkb-angle), #FFD700, #FF6B6B, #C084FC, #60A5FA, #34D399, #FFD700);
+    filter: blur(8px); opacity: 0.35; z-index: -1;
+  }
+
+  .mkb-sparkles { position: absolute; inset: 0; border-radius: 40px; pointer-events: none; overflow: visible; z-index: 2; }
+
+  .mkb-sp { position: absolute; width: 5px; height: 5px; border-radius: 50%; animation: mkbSparklePop 2.4s ease-in-out infinite; }
+  .mkb-sp:nth-child(1) { background: #FFD700; top: -6px;    left: 20%;   animation-delay: 0s;   }
+  .mkb-sp:nth-child(2) { background: #C084FC; top: -4px;    left: 60%;   animation-delay: 0.4s; }
+  .mkb-sp:nth-child(3) { background: #60A5FA; bottom: -6px; left: 40%;   animation-delay: 0.8s; }
+  .mkb-sp:nth-child(4) { background: #34D399; top: 50%;     right: -6px; animation-delay: 1.2s; }
+  .mkb-sp:nth-child(5) { background: #FF6B6B; top: 50%;     left: -6px;  animation-delay: 1.6s; }
+  .mkb-sp:nth-child(6) { background: #FFD700; bottom: -4px; left: 75%;   animation-delay: 2.0s; }
+
+  .mkb-cta-btn {
+    position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 40px; border-radius: 40px; background: #000000; color: #FFD700;
+    font-size: 15px; font-weight: 600; letter-spacing: 0.02em; border: none; cursor: pointer;
+    text-decoration: none; font-family: var(--font-sans); white-space: nowrap;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .mkb-cta-btn:hover  { background: #111111; transform: scale(1.02); color: #FFD700; }
+  .mkb-cta-btn:active { transform: scale(0.98); color: #FFD700; }
+  .mkb-cta-note { font-size: 12px; color: #666; }
+  .mkb-cta-note a { color: #666; text-decoration: underline; }
+
+  /* HOW TO APPLY */
+  .mkb-apply-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .mkb-channel-card {
+    background: var(--mkb-white); border: 1px solid var(--mkb-border);
+    border-radius: var(--card-radius); padding: 28px 24px;
+  }
+
+  .mkb-channel-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .mkb-channel-icon   { font-size: 22px; }
+  .mkb-channel-title  { font-size: 15px; font-weight: 700; color: #1A1A1A; }
+  .mkb-steps-list     { display: flex; flex-direction: column; gap: 12px; }
+  .mkb-step-item      { display: flex; gap: 12px; align-items: flex-start; }
+
+  .mkb-step-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--mkb-yellow); color: #1A1A1A; font-size: 12px;
+    font-weight: 800; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  .mkb-step-item p { font-size: 13px; color: #1A1A1A; padding-top: 4px; }
+
+  .mkb-tip-note {
+    margin-top: 20px; background: #EEF2FF;
+    border-left: 4px solid var(--mkb-navy); border-radius: 0 6px 6px 0;
+    padding: 12px 16px; font-size: 13px; color: #1A1A1A;
+  }
+
+  /* HOW TO CLAIM */
+  .mkb-steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+
+  .mkb-step-card {
+    background: var(--mkb-white); border: 1px solid var(--mkb-border);
+    border-radius: var(--card-radius); padding: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .mkb-step-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; background: var(--mkb-yellow); color: #1A1A1A;
+    border-radius: 50%; font-size: 14px; font-weight: 800; flex-shrink: 0;
+  }
+
+  .mkb-step-card h3 { font-size: 14px; font-weight: 700; color: #1A1A1A; }
+  .mkb-step-card p  { font-size: 13px; color: #1A1A1A; line-height: 1.55; }
+
+  .mkb-flood-card {
+    background: var(--mkb-white); border: 1px solid var(--mkb-border);
+    border-radius: var(--card-radius); padding: 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+
+  .mkb-flood-icon {
+    font-size: 20px; width: 42px; height: 42px; background: #EEF2FF;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  .mkb-flood-card h3 { font-size: 14px; font-weight: 700; color: #1A1A1A; margin-bottom: 5px; }
+  .mkb-flood-card p  { font-size: 13px; color: #1A1A1A; line-height: 1.55; }
+
+  .mkb-warn-note {
+    margin-top: 20px; background: #FFF5F5; border: 1px solid #FFD0D0;
+    border-radius: 6px; padding: 12px 16px; font-size: 13px; color: var(--mkb-red);
+  }
+
+  .mkb-contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+
+  .mkb-contact-card {
+    background: var(--mkb-white); border: 1px solid var(--mkb-border);
+    border-radius: var(--card-radius); padding: 24px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mkb-contact-card:hover {
+    border-left: 3px solid var(--mkb-yellow);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(26,50,99,0.12);
+  }
+
+  .mkb-contact-icon { font-size: 24px; margin-bottom: 4px; }
+  .mkb-contact-card h3         { font-size: 14px; font-weight: 700; color: #1A1A1A; }
+  .mkb-contact-card .mkb-cc-detail { font-size: 13.5px; font-weight: 600; }
+  .mkb-contact-card .mkb-cc-desc   { font-size: 12.5px; color: #1A1A1A; }
+
+  .mkb-cc-avail {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    padding: 3px 9px; border-radius: 20px; width: fit-content;
+  }
+
+  .mkb-cc-avail.always { background: #E8F7EF; color: var(--mkb-green); }
+  .mkb-cc-avail.hours  { background: #EEF2FF; color: var(--mkb-navy); }
+  .mkb-cc-avail.async  { background: #FFF3F4; color: #A0001A; }
+
+  /* FAQ ACCORDION */
+  .mkb-faq-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .mkb-faq-item {
+    background: var(--mkb-white); border: 1px solid var(--mkb-border);
+    border-radius: var(--card-radius); overflow: hidden;
+  }
+
+  .mkb-faq-q {
+    width: 100%; text-align: left; padding: 16px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 14px; background: none; border: none; cursor: pointer;
+    font-size: 14px; font-weight: 600; color: #1A1A1A; font-family: var(--font-sans);
+  }
+
+  .mkb-faq-q:hover { background: var(--mkb-off-white); }
+
+  .mkb-faq-chevron {
+    flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--mkb-off-white); display: flex; align-items: center;
+    justify-content: center; font-size: 12px; color: #1A1A1A;
+  }
+
+  .mkb-faq-item.open .mkb-faq-chevron { transform: rotate(180deg); background: var(--mkb-yellow); }
+
+  .mkb-faq-a {
+    max-height: 0; overflow: hidden; padding: 0 20px;
+    font-size: 13.5px; color: #1A1A1A; line-height: 1.65;
+  }
+
+  .mkb-faq-item.open .mkb-faq-a { max-height: 300px; padding: 0 20px 18px; }
+
+  /* CROSS-SELL */
+  .mkb-crosssell { background: var(--mkb-navy); padding: 56px 24px; }
+  .mkb-crosssell .mkb-section-header h2 { color: var(--mkb-white); }
+  .mkb-crosssell .mkb-section-header p  { color: rgba(255,255,255,0.65); }
+
+  .mkb-crosssell-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+
+  .mkb-crosssell-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--card-radius); padding: 22px 18px;
+    display: flex; flex-direction: column; gap: 8px;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .mkb-crosssell-card:hover {
+    background: rgba(255,255,255,0.10); border-left-color: var(--mkb-yellow);
+    transform: translateY(-3px); box-shadow: 0 6px 20px rgba(26,50,99,0.12);
+  }
+
+  .mkb-cs-icon { font-size: 24px; }
+  .mkb-crosssell-card h3 { font-size: 14px; font-weight: 700; color: var(--mkb-white); }
+  .mkb-crosssell-card p  { font-size: 12.5px; color: rgba(255,255,255,0.80); line-height: 1.55; flex: 1; }
+  .mkb-crosssell-card a  { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--mkb-yellow); margin-top: 4px; }
+  .mkb-crosssell-card a:hover { gap: 9px; }
+
+  /* DEV NOTE */
+  .mkb-dev-note {
+    margin-top: 20px; background: #FFFBEA; border: 1px solid #FFE066;
+    border-radius: 6px; padding: 12px 16px; font-size: 12px;
+    color: #7A5C00; display: flex; gap: 8px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .mkb-panel-layout  { flex-direction: column; }
+    .mkb-sub-nav       { width: 100%; min-height: auto; position: static; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0; border-bottom: 1px solid var(--mkb-border); gap: 0; }
+    .mkb-sub-nav::-webkit-scrollbar { display: none; }
+    .mkb-sub-nav-btn   { flex-shrink: 0; width: auto; height: auto; padding: 14px 18px; border-left: none; border-bottom: 3px solid transparent; white-space: nowrap; background: var(--mkb-white); }
+    .mkb-sub-nav-btn.active { border-left-color: transparent; border-bottom-color: var(--mkb-yellow); background: var(--mkb-white); }
+    .mkb-sub-content   { padding: 24px 20px 40px; }
+    .mkb-apply-grid    { grid-template-columns: 1fr; }
+    .mkb-cashback-tiers{ grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    .mkb-hero .text-banner { flex-direction: column; align-items: flex-start; gap: 16px; left: 0; transform: translate(0%, -50%); padding: 0 20px; max-width: 500px; }
+    .mkb-hero-left        { width: 100%; }
+    .mkb-hero-left h1     { font-size: 20px; white-space: normal; }
+    .mkb-hero-left p      { font-size: 13px; margin-bottom: 16px; }
+    .mkb-hero-promo       { font-size: 11px; padding: 6px 12px; white-space: normal; }
+    .mkb-hero-right       { align-items: flex-start; width: 100%; }
+    .mkb-type-toggle      { width: 100%; }
+    .mkb-type-toggle a    { flex: 1; text-align: center; }
+    .mkb-hero-ctas        { flex-direction: column; }
+    .mkb-hero-ctas a      { width: 100%; justify-content: center; }
+    .mkb-primary-tabs-wrapper { padding-top: 0; }
+    .mkb-tab-btn          { width: 140px; font-size: 12px; padding: 14px 8px; }
+  }
+
+  @media (max-width: 560px) {
+    .mkb-cards-grid    { grid-template-columns: 1fr; }
+    .mkb-benefits-grid { grid-template-columns: 1fr; }
+    .mkb-steps-grid    { grid-template-columns: 1fr; }
+    .mkb-contact-grid  { grid-template-columns: 1fr; }
+    .mkb-crosssell-grid{ grid-template-columns: 1fr; }
+    .mkb-profile-grid  { grid-template-columns: 1fr; }
+    .mkb-info-card:hover, .mkb-benefit-card:hover, .mkb-profile-card:hover,
+    .mkb-cashback-card:hover, .mkb-step-card:hover, .mkb-flood-card:hover,
+    .mkb-contact-card:hover { transform: none; box-shadow: 0 4px 12px rgba(26,50,99,0.10); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  .mkb-page *:focus-visible { outline: 3px solid var(--mkb-yellow); outline-offset: 2px; }
+
+  @keyframes mkbFadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes mkbFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+</style>
+
+
+<div class="mkb-page">
+
+<section class="mkb-hero landing-banner">
+  <div class="banner-new">
+    <div class="overlay-new"></div>
+    <!-- Hero background — replace src with actual asset -->
+    <img src="https://placehold.co/1400x450/1A3263/1A3263?text=." alt="Car Insurance hero" class="mob-hide" />
+    <img src="https://placehold.co/800x450/1A3263/1A3263?text=." alt="Car Insurance hero" class="mob-show" />
+
+    <div class="text-banner content-wrapper">
+      <div class="mkb-hero-left">
+        <h1>Car Insurance</h1>
+        <p>Comprehensive protection for every journey — from fender benders to total loss.</p>
+        <div class="mkb-hero-ctas">
+          <a href="#" class="mkb-btn-primary"><span>Get My Quote</span></a>
+          <a href="#" class="mkb-btn-outline"><span>Renewing? Start Here</span></a>
+        </div>
+      </div>
+
+      <div class="mkb-hero-right">
+        <div class="mkb-hero-right-top">
+          <a href="#" class="mkb-hero-promo" data-switchtab="drive-less">
+            🎉 Get 10% OFF + up to 30% Cashback by Driving Less
+          </a>
+        </div>
+        <nav class="mkb-type-toggle" aria-label="Product type">
+          <a href="#" class="active" aria-current="page">Conventional</a>
+          <a href="#">Car Takaful →</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="mkb-primary-tabs-wrapper" role="navigation" aria-label="Product sections">
+  <div class="content-wrapper">
+    <div class="outer-tab-buttons" role="tablist">
+      <button class="mkb-tab-btn active" role="tab" aria-selected="true"  aria-controls="panel-overview"   id="tab-overview"   data-tab="overview">Overview</button>
+      <button class="mkb-tab-btn"        role="tab" aria-selected="false" aria-controls="panel-addons"     id="tab-addons"     data-tab="addons">Add-Ons</button>
+      <button class="mkb-tab-btn"        role="tab" aria-selected="false" aria-controls="panel-drive-less" id="tab-drive-less" data-tab="drive-less">Drive Less, Save More</button>
+      <button class="mkb-tab-btn"        role="tab" aria-selected="false" aria-controls="panel-apply"      id="tab-apply"      data-tab="apply">How To Apply</button>
+      <button class="mkb-tab-btn"        role="tab" aria-selected="false" aria-controls="panel-claim"      id="tab-claim"      data-tab="claim">How To Claim</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="mkb-page-content">
+
+  <!-- OVERVIEW -->
+  <div id="panel-overview" class="mkb-tab-panel active" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="mkb-panel-layout">
+      <nav class="mkb-sub-nav" aria-label="Overview sections">
+        <button class="mkb-sub-nav-btn active" data-subtab="overview" data-subpanel="spanel-covered"     id="stab-covered">What's Covered</button>
+        <button class="mkb-sub-nav-btn"        data-subtab="overview" data-subpanel="spanel-not-covered" id="stab-not-covered">What's Not Covered</button>
+        <button class="mkb-sub-nav-btn"        data-subtab="overview" data-subpanel="spanel-benefits"    id="stab-benefits">Key Benefits</button>
+        <button class="mkb-sub-nav-btn"        data-subtab="overview" data-subpanel="spanel-eligibility" id="stab-eligibility">Eligibility</button>
+        <button class="mkb-sub-nav-btn"        data-subtab="overview" data-subpanel="spanel-faq"         id="stab-faq">FAQ</button>
+      </nav>
+
+      <div class="mkb-sub-content">
+
+        <div id="spanel-covered" class="mkb-sub-panel active">
+          <div class="mkb-section-header">
+            <h2>What Your Car Insurance Covers</h2>
+            <p>Your Etiqa Comprehensive Car Insurance, available exclusively through Maybank, covers the following:</p>
+          </div>
+          <div class="mkb-table-wrapper">
+            <table class="mkb-table" itemscope itemtype="https://schema.org/Table" aria-label="Coverage items">
+              <thead><tr><th scope="col"></th><th scope="col">Coverage</th><th scope="col">What It Means</th></tr></thead>
+              <tbody>
+                <tr><td>🚗</td><td>Own Vehicle Damage</td><td>Covers repair costs if your car is damaged in a road accident or fire, regardless of fault.</td></tr>
+                <tr><td>👥</td><td>Third-Party Property Damage</td><td>Pays for damage your car causes to another person's vehicle or property.</td></tr>
+                <tr><td>🏥</td><td>Third-Party Bodily Injury</td><td>Covers medical costs and legal liability for injuries caused to a third party.</td></tr>
+                <tr><td>🔒</td><td>Theft</td><td>Covers replacement value of your car if it is stolen.</td></tr>
+                <tr><td>🔥</td><td>Fire Damage</td><td>Covers damage to your car caused by fire, including electrical fires.</td></tr>
+                <tr><td>🚛</td><td>Free Towing (up to 200km)</td><td>If your car can't be driven after an accident, we arrange free towing to your preferred workshop.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mkb-dev-note">📝 <span><strong>Dev note:</strong> Coverage rendered as semantic &lt;table&gt; with Schema.org markup for SEO/GEO crawlability — not an image.</span></div>
+        </div>
+
+        <div id="spanel-not-covered" class="mkb-sub-panel">
+          <div class="mkb-section-header">
+            <h2>What This Plan Does Not Cover</h2>
+            <p>It's important to know the exclusions. These situations are not covered under your base policy:</p>
+          </div>
+          <div class="mkb-cards-grid">
+            <article class="mkb-info-card"><div class="mkb-card-icon excl">⚙️</div><div class="mkb-card-body"><h3>Wear &amp; Tear</h3><p>Routine maintenance, worn-out parts, rust, or corrosion from normal ageing.</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon excl">🔧</div><div class="mkb-card-body"><h3>Mechanical / Electrical Breakdowns</h3><p>Repairs for faults not caused by an accident (engine failure, gearbox issues etc.).</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon excl">📱</div><div class="mkb-card-body"><h3>Personal Belongings</h3><p>Phones, laptops, bags or any items inside the car are not covered.</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon excl">🛵</div><div class="mkb-card-body"><h3>E-Hailing &amp; Hire-and-Reward Use</h3><p>Driving for Grab, delivery services, or paid hire unless a specific add-on is added.</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon excl">🚗</div><div class="mkb-card-body"><h3>Passenger &amp; Driver Injury</h3><p>Injuries to you or your passengers — available as an optional add-on (OTO 360).</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon excl">🌍</div><div class="mkb-card-body"><h3>Outside Approved Countries</h3><p>Coverage applies in Malaysia, Singapore and Brunei only unless extended.</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon excl">🔩</div><div class="mkb-card-body"><h3>Tyre-Only Damage</h3><p>Damage affecting only the tyre without other vehicle damage is excluded.</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon excl">🎵</div><div class="mkb-card-body"><h3>Undeclared Accessories</h3><p>Any accessories not declared to Etiqa at policy inception are not covered.</p></div></article>
+          </div>
+          <div class="mkb-dev-note" style="background:#EEF9F4;border-color:#B2DFC8;color:#0A4D2C;">💡 <span><strong>Tip:</strong> Optional add-ons can extend protection for some of these situations. See the Add-Ons tab.</span></div>
+        </div>
+
+        <div id="spanel-benefits" class="mkb-sub-panel">
+          <div class="mkb-section-header">
+            <h2>Why Choose Maybank Car Insurance?</h2>
+            <p>Backed by Etiqa General Insurance, available exclusively through Maybank.</p>
+          </div>
+          <div class="mkb-benefits-grid">
+            <article class="mkb-benefit-card"><div class="mkb-benefit-icon">💰</div><h3>10% Off When You Apply Online</h3><p>Get an instant 10% discount on top of your NCD when you sign up or renew via the MAE app or Maybank2u.</p></article>
+            <article class="mkb-benefit-card"><div class="mkb-benefit-icon">📉</div><h3>Earn Up to 30% Cashback by Driving Less</h3><p>Drive below 5,000km a year and earn back up to 30% of your premium. No other Malaysian insurer offers this.</p></article>
+            <article class="mkb-benefit-card"><div class="mkb-benefit-icon">🚗</div><h3>Free 200km Towing, 24/7</h3><p>Stuck on the road? Our Auto Assist Care team tows your car to your preferred workshop, day or night.</p></article>
+            <article class="mkb-benefit-card"><div class="mkb-benefit-icon">✅</div><h3>NCD Protection with Windscreen Add-On</h3><p>Claim for windscreen repairs without touching your No-Claim Discount.</p></article>
+            <article class="mkb-benefit-card"><div class="mkb-benefit-icon">💳</div><h3>Pay by Instalment at 0%</h3><p>Spread your premium over 6–12 months at 0% interest using your Maybank credit card, from RM500/month.</p></article>
+            <article class="mkb-benefit-card"><div class="mkb-benefit-icon">🏆</div><h3>TREATSPOINTS Redemption</h3><p>Maybank Credit Card members can redeem TREATSPOINTS to offset their premium — 500 points = RM1.</p></article>
+          </div>
+        </div>
+
+        <div id="spanel-eligibility" class="mkb-sub-panel">
+          <div class="mkb-section-header">
+            <h2>Who Can Apply</h2>
+            <p>Etiqa Car Insurance through Maybank is available to:</p>
+          </div>
+          <div class="mkb-cards-grid">
+            <article class="mkb-info-card"><div class="mkb-card-icon">🚗</div><div class="mkb-card-body"><h3>Private Vehicles</h3><p>Covers private passenger cars registered in Malaysia. Commercial vehicles, taxis and e-hailing require separate coverage.</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon">🪪</div><div class="mkb-card-body"><h3>Valid Driving Licence</h3><p>The main policyholder must hold a valid Malaysian driving licence (P, B2, or full) for the relevant vehicle class.</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon">📋</div><div class="mkb-card-body"><h3>Valid Road Tax</h3><p>Your vehicle must have valid road tax. Insurance and road tax renewal can be done together via MAE app or Maybank2u.</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon">📍</div><div class="mkb-card-body"><h3>Malaysia-Registered Vehicles</h3><p>The vehicle must be registered with JPJ Malaysia. Coverage extends to Singapore and Brunei under the standard policy.</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon">🔄</div><div class="mkb-card-body"><h3>Renewal Eligibility</h3><p>Existing policyholders can renew up to 2 months before their current policy expires. Your NCD carries over automatically.</p></div></article>
+            <article class="mkb-info-card"><div class="mkb-card-icon excl">⚠️</div><div class="mkb-card-body"><h3>JPJ Blacklisted Vehicles</h3><p>Vehicles blacklisted by JPJ cannot be insured until the blacklisting is resolved. Contact Etiqa or your nearest Maybank branch.</p></div></article>
+          </div>
+        </div>
+
+        <div id="spanel-faq" class="mkb-sub-panel">
+          <div class="mkb-section-header"><h2>Frequently Asked Questions</h2></div>
+          <div class="mkb-faq-list">
+            <div class="mkb-faq-item"><button class="mkb-faq-q" data-faq aria-expanded="false">What does Maybank Car Insurance cover?<span class="mkb-faq-chevron" aria-hidden="true">▾</span></button><div class="mkb-faq-a">Your policy covers damage to your own vehicle, third-party property damage, third-party bodily injury, theft, and fire damage. Optional add-ons can extend coverage to floods, personal accidents, windscreen damage and more.</div></div>
+            <div class="mkb-faq-item"><button class="mkb-faq-q" data-faq aria-expanded="false">What is No-Claim Discount (NCD) and how does it work?<span class="mkb-faq-chevron" aria-hidden="true">▾</span></button><div class="mkb-faq-a">NCD is a discount you earn for every claim-free year. The longer you go without a claim, the higher your NCD — up to 55% for private cars. Your NCD carries over automatically when you renew through Maybank.</div></div>
+            <div class="mkb-faq-item"><button class="mkb-faq-q" data-faq aria-expanded="false">How does Etiqa Cashback by Driving Less work?<span class="mkb-faq-chevron" aria-hidden="true">▾</span></button><div class="mkb-faq-a">Drive fewer kilometres and earn up to 30% back on your premium. Upload your odometer reading via the Etiqa+ app. Cashback is credited to your bank account within 7 working days.</div></div>
+            <div class="mkb-faq-item"><button class="mkb-faq-q" data-faq aria-expanded="false">What is the difference between Comprehensive and Third Party, Fire &amp; Theft?<span class="mkb-faq-chevron" aria-hidden="true">▾</span></button><div class="mkb-faq-a">Comprehensive covers your own vehicle plus third-party liability. Third Party, Fire &amp; Theft only covers fire and theft for your own car — accidental damage to your own car is not included.</div></div>
+            <div class="mkb-faq-item"><button class="mkb-faq-q" data-faq aria-expanded="false">Can I renew my car insurance and road tax at the same time?<span class="mkb-faq-chevron" aria-hidden="true">▾</span></button><div class="mkb-faq-a">Yes. You can renew both your car insurance and road tax together via the MAE app or Maybank2u website in a single transaction.</div></div>
+            <div class="mkb-faq-item"><button class="mkb-faq-q" data-faq aria-expanded="false">How soon is my car insured after I pay?<span class="mkb-faq-chevron" aria-hidden="true">▾</span></button><div class="mkb-faq-a">Your policy is issued instantly upon payment confirmation when you apply online via the MAE app or Maybank2u.</div></div>
+            <div class="mkb-faq-item"><button class="mkb-faq-q" data-faq aria-expanded="false">Is Car Takaful available through Maybank?<span class="mkb-faq-chevron" aria-hidden="true">▾</span></button><div class="mkb-faq-a">Yes. Maybank offers Car Takaful underwritten by Etiqa Takaful Berhad, operating on a Shariah-compliant mutual contribution model. The coverage structure mirrors conventional car insurance.</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /panel-overview -->
+
+
+  <!-- ADD-ONS -->
+  <div id="panel-addons" class="mkb-tab-panel" role="tabpanel" aria-labelledby="tab-addons">
+    <div class="mkb-panel-layout">
+      <nav class="mkb-sub-nav" aria-label="Add-ons sections">
+        <button class="mkb-sub-nav-btn active" data-subtab="addons" data-subpanel="spanel-addon-type"     id="stab-addon-type">By Add-On Type</button>
+        <button class="mkb-sub-nav-btn"        data-subtab="addons" data-subpanel="spanel-driver-profile" id="stab-driver-profile">By Driver Profile</button>
+      </nav>
+      <div class="mkb-sub-content">
+
+        <div id="spanel-addon-type" class="mkb-sub-panel active">
+          <div class="mkb-section-header">
+            <h2>International &amp; Domestic Add-Ons</h2>
+            <p>Extend your base policy with optional add-ons. Choose only what suits your driving needs.</p>
+          </div>
+          <div class="mkb-table-wrapper">
+            <table class="mkb-table" aria-label="Available add-ons">
+              <thead><tr><th scope="col">Add-On</th><th scope="col">What It Covers</th><th scope="col">Best For</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Windscreen Coverage</strong><br/><span class="mkb-badge">Most Popular</span></td><td>On-site windscreen repair or replacement. Claim without affecting your NCD.</td><td>All drivers</td></tr>
+                <tr><td><strong>OTO 360 Personal Accident</strong></td><td>Accident cover for driver and all passengers. Includes inconvenience allowance and unlimited towing.</td><td>Families, regular carpoolers</td></tr>
+                <tr><td><strong>Flood &amp; Extreme Weather</strong></td><td>Covers damage from storms, flash floods, landslides, and civil commotions.</td><td>Flood-prone area drivers</td></tr>
+                <tr><td><strong>Cash Relief</strong></td><td>Extra cash assistance on top of your claim payout. Includes child car seat and smart key replacement.</td><td>Families with young children</td></tr>
+                <tr><td><strong>Maintain Like New</strong></td><td>Replace accident-damaged parts with new spare parts (cars above 5 years). Full repaint for cars below 10 years.</td><td>Owners of older cars</td></tr>
+                <tr><td><strong>Motor Xtra</strong></td><td>RM1,500 cash relief for total loss/theft. RM1,500 flood allowance. Up to RM18,000 personal accident coverage. 100% genuine spare parts.</td><td>Comprehensive protection seekers</td></tr>
+                <tr><td><strong>Etiqa Cashback by Driving Less</strong></td><td>Earn up to 30% cashback on your premium by driving fewer km per year. Activated via the Etiqa+ app. No extra cost.</td><td>Low-mileage / WFH drivers</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mkb-dev-note">📝 <span><strong>Dev note:</strong> Add-on table rendered as semantic HTML with Schema.org Offer markup for SEO/GEO.</span></div>
+        </div>
+
+        <div id="spanel-driver-profile" class="mkb-sub-panel">
+          <div class="mkb-section-header">
+            <h2>Which Add-Ons Suit You?</h2>
+            <p>Different drivers have different needs. Find your profile below.</p>
+          </div>
+          <div class="mkb-profile-grid">
+            <article class="mkb-profile-card"><div class="mkb-profile-icon">🏙️</div><h3>The Urban Driver</h3><p class="mkb-profile-desc">Often drives in busy cities with heavy traffic.</p><p class="mkb-rec-label">Recommended</p><div class="mkb-rec-tags"><span class="mkb-rec-tag">Windscreen Coverage</span><span class="mkb-rec-tag">Cash Relief</span></div></article>
+            <article class="mkb-profile-card"><div class="mkb-profile-icon">👨‍👩‍👧</div><h3>The Family Driver</h3><p class="mkb-profile-desc">Regularly drives with children or family members.</p><p class="mkb-rec-label">Recommended</p><div class="mkb-rec-tags"><span class="mkb-rec-tag">OTO 360 Personal Accident</span><span class="mkb-rec-tag">Cash Relief</span></div></article>
+            <article class="mkb-profile-card"><div class="mkb-profile-icon">🆕</div><h3>The New Car Owner</h3><p class="mkb-profile-desc">Recently bought a new or newer car.</p><p class="mkb-rec-label">Recommended</p><div class="mkb-rec-tags"><span class="mkb-rec-tag">Windscreen Coverage</span><span class="mkb-rec-tag">Maintain Like New</span><span class="mkb-rec-tag">Motor Xtra</span></div></article>
+            <article class="mkb-profile-card"><div class="mkb-profile-icon">🔧</div><h3>The Car Enthusiast</h3><p class="mkb-profile-desc">Likes to keep their car in top condition.</p><p class="mkb-rec-label">Recommended</p><div class="mkb-rec-tags"><span class="mkb-rec-tag">Maintain Like New</span><span class="mkb-rec-tag">Windscreen Coverage</span></div></article>
+            <article class="mkb-profile-card"><div class="mkb-profile-icon">🌊</div><h3>Flood-Prone Area Driver</h3><p class="mkb-profile-desc">Lives or drives through areas with heavy rain or flooding.</p><p class="mkb-rec-label">Recommended</p><div class="mkb-rec-tags"><span class="mkb-rec-tag">Flood &amp; Extreme Weather</span><span class="mkb-rec-tag">Cash Relief</span></div></article>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /panel-addons -->
+
+
+  <!-- DRIVE LESS, SAVE MORE -->
+  <div id="panel-drive-less" class="mkb-tab-panel" role="tabpanel" aria-labelledby="tab-drive-less">
+    <div class="mkb-full-panel">
+      <div class="content-wrapper">
+
+        <div class="mkb-section-header">
+          <h2>Drive Less. Save More. Earn Cashback.</h2>
+          <p>Etiqa Cashback by Driving Less is a first-of-its-kind programme in Malaysia. Drive fewer kilometres and earn up to 30% back on your premium — credited directly to your bank account.</p>
+        </div>
+
+        <div class="mkb-cashback-tiers">
+          <article class="mkb-cashback-card highlight">
+            <div class="mkb-cashback-pct">30%</div>
+            <div class="mkb-cashback-label">Cashback</div>
+            <span class="mkb-cashback-range t30">Below 5,000 km / year</span>
+          </article>
+          <article class="mkb-cashback-card">
+            <div class="mkb-cashback-pct">20%</div>
+            <div class="mkb-cashback-label">Cashback</div>
+            <span class="mkb-cashback-range t20">5,001 – 7,500 km / year</span>
+          </article>
+          <article class="mkb-cashback-card">
+            <div class="mkb-cashback-pct">10%</div>
+            <div class="mkb-cashback-label">Cashback</div>
+            <span class="mkb-cashback-range t10">7,501 – 10,000 km / year</span>
+          </article>
+        </div>
+
+        <div class="mkb-c-wrap">
+          <div class="mkb-c-left">
+            <p style="font-size:14px;color:#1A1A1A;margin:0 0 20px;">Enter your details to estimate how much you could earn back.</p>
+            <p class="mkb-c-label">Estimated annual mileage (km)</p>
+            <div class="mkb-c-input-wrap">
+              <input type="text" id="mkb-c-mileage" inputmode="numeric" placeholder="e.g. 8,000" />
+            </div>
+            <p class="mkb-c-label">Annual premium (RM)</p>
+            <div class="mkb-c-input-wrap has-prefix">
+              <span class="mkb-c-prefix">RM</span>
+              <input type="text" id="mkb-c-premium" inputmode="numeric" placeholder="e.g. 1,200" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+              <p class="mkb-c-label" style="margin-bottom:4px;">Cashback tiers</p>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+                <span class="mkb-c-tier-pill t30" style="margin-bottom:0;">30%</span>
+                <span style="color:#666;">Below 5,000 km / year</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+                <span class="mkb-c-tier-pill t20" style="margin-bottom:0;">20%</span>
+                <span style="color:#666;">5,001 – 7,500 km / year</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+                <span class="mkb-c-tier-pill t10" style="margin-bottom:0;">10%</span>
+                <span style="color:#666;">7,501 – 10,000 km / year</span>
+              </div>
+            </div>
+          </div>
+          <div class="mkb-c-right">
+            <div id="mkb-c-result-panel">
+              <p class="mkb-c-empty">Enter your mileage and premium to see your estimated cashback and breakdown.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mkb-cta-section">
+          <div class="mkb-cta-wrap">
+            <div class="mkb-sparkles">
+              <span class="mkb-sp"></span><span class="mkb-sp"></span><span class="mkb-sp"></span>
+              <span class="mkb-sp"></span><span class="mkb-sp"></span><span class="mkb-sp"></span>
+            </div>
+            <a href="#" class="mkb-cta-btn">✦ Apply Now — Get My Quote</a>
+          </div>
+          <p class="mkb-cta-note">Instant policy issuance. <a href="#">Renewing? Start here →</a></p>
+        </div>
+
+        <div class="mkb-act-steps">
+          <p class="mkb-act-label">How to Activate Cashback</p>
+          <div class="mkb-act-list">
+            <div class="mkb-act-step"><span class="mkb-act-num">1</span><span class="mkb-act-text">Sign up for a policy</span></div>
+            <div class="mkb-act-step"><span class="mkb-act-num">2</span><span class="mkb-act-text">Add 'Cashback by Driving Less' in Etiqa+ app</span></div>
+            <div class="mkb-act-step"><span class="mkb-act-num">3</span><span class="mkb-act-text">Upload odometer reading</span></div>
+            <div class="mkb-act-step"><span class="mkb-act-num">4</span><span class="mkb-act-text">Cashback credited within 7 working days</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /panel-drive-less -->
+
+
+  <!-- HOW TO APPLY -->
+  <div id="panel-apply" class="mkb-tab-panel" role="tabpanel" aria-labelledby="tab-apply">
+    <div class="mkb-panel-layout">
+      <nav class="mkb-sub-nav" aria-label="Apply sections">
+        <button class="mkb-sub-nav-btn active" data-subtab="apply" data-subpanel="spanel-new-policy" id="stab-new-policy">New Policy</button>
+        <button class="mkb-sub-nav-btn"        data-subtab="apply" data-subpanel="spanel-renewal"    id="stab-renewal">Renewal</button>
+      </nav>
+      <div class="mkb-sub-content">
+
+        <div id="spanel-new-policy" class="mkb-sub-panel active">
+          <div class="mkb-section-header">
+            <h2>Apply for Car Insurance in Minutes</h2>
+            <p>Choose your preferred channel. Both follow the same quick steps.</p>
+          </div>
+          <div class="mkb-apply-grid">
+            <div class="mkb-channel-card">
+              <div class="mkb-channel-header"><span class="mkb-channel-icon">📱</span><h3 class="mkb-channel-title">Via the MAE App</h3></div>
+              <ol class="mkb-steps-list">
+                <li class="mkb-step-item"><span class="mkb-step-num">1</span><p>Open the MAE app and tap <strong>Insurance</strong>.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">2</span><p>Select <strong>Car Insurance → Get My Quote</strong>.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">3</span><p>Enter your car registration number and personal details.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">4</span><p>Choose your add-ons and preferred plan.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">5</span><p>Review your quote, apply promo code if any, and pay.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">6</span><p>Policy issued instantly. Download from the Etiqa+ app.</p></li>
+              </ol>
+            </div>
+            <div class="mkb-channel-card">
+              <div class="mkb-channel-header"><span class="mkb-channel-icon">💻</span><h3 class="mkb-channel-title">Via Maybank2u Website</h3></div>
+              <ol class="mkb-steps-list">
+                <li class="mkb-step-item"><span class="mkb-step-num">1</span><p>Log in to <strong>Maybank2u</strong> and go to Insurance.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">2</span><p>Select <strong>Car Insurance → Get My Quote</strong>.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">3</span><p>Enter your car registration number and personal details.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">4</span><p>Choose your add-ons and preferred plan.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">5</span><p>Review your quote and complete payment.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">6</span><p>Policy issued instantly. View it in the Etiqa+ app.</p></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div id="spanel-renewal" class="mkb-sub-panel">
+          <div class="mkb-section-header">
+            <h2>Renew Your Car Insurance</h2>
+            <p>Same steps as a new policy — your details are pre-filled. Have your current policy number ready.</p>
+          </div>
+          <div class="mkb-apply-grid">
+            <div class="mkb-channel-card">
+              <div class="mkb-channel-header"><span class="mkb-channel-icon">📱</span><h3 class="mkb-channel-title">Via the MAE App</h3></div>
+              <ol class="mkb-steps-list">
+                <li class="mkb-step-item"><span class="mkb-step-num">1</span><p>Open the MAE app and tap <strong>Insurance</strong>.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">2</span><p>Select <strong>Car Insurance → Renewing? Start Here</strong>.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">3</span><p>Your details are pre-filled. Verify car registration and personal info.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">4</span><p>Review or update your add-ons.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">5</span><p>Your NCD is applied automatically. Review quote and pay.</p></li>
+                <li class="mkb-step-item"><span class="mkb-step-num">6</span><p>Renewed policy issued instantly. Download from Etiqa+ app.</p></li>
+              </ol>
+            </div>
+            <div class="mkb-channel-card" style="background:var(--mkb-off-white);">
+              <div class="mkb-channel-header"><span class="mkb-channel-icon">💡</span><h3 class="mkb-channel-title">Renewal Reminders</h3></div>
+              <ul style="display:flex;flex-direction:column;gap:12px;">
+                <li style="font-size:13px;">✅ &nbsp;Renew up to <strong>2 months before</strong> expiry.</li>
+                <li style="font-size:13px;">✅ &nbsp;Your NCD carries over <strong>automatically</strong>.</li>
+                <li style="font-size:13px;">✅ &nbsp;Renew insurance and road tax <strong>in one transaction</strong>.</li>
+                <li style="font-size:13px;">✅ &nbsp;<strong>10% discount</strong> applies for online renewals.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mkb-tip-note">💡 &nbsp;<strong>Tip:</strong> Renew early. Your new policy starts from your current policy's expiry date — not the renewal date.</div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /panel-apply -->
+
+
+  <!-- HOW TO CLAIM -->
+  <div id="panel-claim" class="mkb-tab-panel" role="tabpanel" aria-labelledby="tab-claim">
+    <div class="mkb-panel-layout">
+      <nav class="mkb-sub-nav" aria-label="Claim sections">
+        <button class="mkb-sub-nav-btn active" data-subtab="claim" data-subpanel="spanel-accident" id="stab-accident">After an Accident</button>
+        <button class="mkb-sub-nav-btn"        data-subtab="claim" data-subpanel="spanel-flood"    id="stab-flood">Flood Damage</button>
+        <button class="mkb-sub-nav-btn"        data-subtab="claim" data-subpanel="spanel-submit"   id="stab-submit">Submit a Claim</button>
+        <button class="mkb-sub-nav-btn"        data-subtab="claim" data-subpanel="spanel-contact"  id="stab-contact">Contact Us</button>
+      </nav>
+      <div class="mkb-sub-content">
+
+        <div id="spanel-accident" class="mkb-sub-panel active">
+          <div class="mkb-section-header">
+            <h2>What To Do After an Accident</h2>
+            <p>Stay calm. Follow these steps to protect yourself, your passengers, and your claim.</p>
+          </div>
+          <div class="mkb-steps-grid">
+            <article class="mkb-step-card"><span class="mkb-step-badge">1</span><h3>Stay Calm &amp; Move to Safety</h3><p>Pull over to a safe roadside location. Turn on your hazard lights and keep everyone calm.</p></article>
+            <article class="mkb-step-card"><span class="mkb-step-badge">2</span><h3>Check for Injuries</h3><p>Check yourself, your passengers, and the other party for injuries. Call 999 if anyone is hurt.</p></article>
+            <article class="mkb-step-card"><span class="mkb-step-badge">3</span><h3>Document Everything</h3><p>Take photos and video of the damage, accident scene, and licence plates. Save your dashcam footage.</p></article>
+            <article class="mkb-step-card"><span class="mkb-step-badge">4</span><h3>Exchange Details</h3><p>Get the other driver's name, IC number, phone number, car registration, and insurance details.</p></article>
+            <article class="mkb-step-card"><span class="mkb-step-badge">5</span><h3>Make a Police Report</h3><p>A police report is required for most claims. Lodge it within 24 hours of the accident.</p></article>
+            <article class="mkb-step-card"><span class="mkb-step-badge">6</span><h3>Open the Etiqa+ App</h3><p>Tap 'Report Accident'. Our Auto Assist team will arrange towing and guide you through next steps.</p></article>
+          </div>
+        </div>
+
+        <div id="spanel-flood" class="mkb-sub-panel">
+          <div class="mkb-section-header">
+            <h2>What To Do If Your Car Is Flood-Damaged</h2>
+            <p>Flash floods can strike quickly. Here's how to protect your claim and stay safe.</p>
+          </div>
+          <div class="mkb-cards-grid">
+            <article class="mkb-flood-card"><div class="mkb-flood-icon">⚠️</div><div><h3>Do Not Start the Engine</h3><p>Starting a flooded engine can cause catastrophic damage and void your claim. Leave the car where it is.</p></div></article>
+            <article class="mkb-flood-card"><div class="mkb-flood-icon">📸</div><div><h3>Document the Damage</h3><p>Take photos and video of the flood level and damage to the car interior and exterior.</p></div></article>
+            <article class="mkb-flood-card"><div class="mkb-flood-icon">📞</div><div><h3>Contact Auto Assist</h3><p>Call <strong>1-800-88-6491</strong> or press Help in the Etiqa+ app. We'll arrange towing to a panel workshop.</p></div></article>
+            <article class="mkb-flood-card"><div class="mkb-flood-icon">📋</div><div><h3>File a Police Report</h3><p>A police report may be required. Your Etiqa claims officer will advise you.</p></div></article>
+            <article class="mkb-flood-card"><div class="mkb-flood-icon">🔍</div><div><h3>Claim Assessment</h3><p>An Etiqa adjuster will inspect the vehicle and assess the extent of flood damage for your claim.</p></div></article>
+            <article class="mkb-flood-card"><div class="mkb-flood-icon">✅</div><div><h3>Repair &amp; Completion</h3><p>Approved repairs will be carried out at the panel workshop. Track progress via the Etiqa+ app.</p></div></article>
+          </div>
+          <div class="mkb-warn-note">⚠️ &nbsp;<strong>Note:</strong> Flood &amp; Extreme Weather coverage is an optional add-on. Ensure your policy includes this cover before a flood occurs.</div>
+        </div>
+
+        <div id="spanel-submit" class="mkb-sub-panel">
+          <div class="mkb-section-header">
+            <h2>How to Submit a Claim</h2>
+            <p>Five steps from incident to resolution.</p>
+          </div>
+          <div class="mkb-steps-grid">
+            <article class="mkb-step-card"><span class="mkb-step-badge">1</span><h3>Gather Key Details</h3><p>Take photos of the damage. Note the time, location, and other party's details. Save dashcam footage.</p></article>
+            <article class="mkb-step-card"><span class="mkb-step-badge">2</span><h3>Make a Police Report</h3><p>Required for accidents, theft, and serious damage. Lodge a report within 24 hours.</p></article>
+            <article class="mkb-step-card"><span class="mkb-step-badge">3</span><h3>Contact Us via Etiqa+ App</h3><p>Submit your claim in the app. Our team will guide you on required documents and next steps.</p></article>
+            <article class="mkb-step-card"><span class="mkb-step-badge">4</span><h3>Take Your Car to a Panel Workshop</h3><p>Drive or tow your car to any Etiqa panel workshop. Our Auto Assist team arranges towing if needed.</p></article>
+            <article class="mkb-step-card"><span class="mkb-step-badge">5</span><h3>Track &amp; Resolution</h3><p>Track repair progress in real-time through the Etiqa+ app until your car is back with you.</p></article>
+          </div>
+        </div>
+
+        <div id="spanel-contact" class="mkb-sub-panel">
+          <div class="mkb-section-header">
+            <h2>Get Help When You Need It</h2>
+            <p>Our team is available around the clock for emergencies.</p>
+          </div>
+          <div class="mkb-contact-grid">
+            <article class="mkb-contact-card">
+              <div class="mkb-contact-icon">📱</div>
+              <h3>Etiqa+ App</h3>
+              <p class="mkb-cc-desc">Report accidents, request towing, submit claims, or check repair status — all in one place.</p>
+              <span class="mkb-cc-avail always">Available 24/7</span>
+            </article>
+            <article class="mkb-contact-card">
+              <div class="mkb-contact-icon">📞</div>
+              <h3>Claims Careline</h3>
+              <p class="mkb-cc-detail">1-300-88-1007 <span style="font-weight:400;color:#8A93A6;">(local)</span></p>
+              <p class="mkb-cc-detail">+603-2780-4677 <span style="font-weight:400;color:#8A93A6;">(overseas)</span></p>
+              <span class="mkb-cc-avail hours">Mon–Fri, 8:30am–5:15pm</span>
+            </article>
+            <article class="mkb-contact-card">
+              <div class="mkb-contact-icon">🚛</div>
+              <h3>Auto Assist Hotline</h3>
+              <p class="mkb-cc-detail">1-800-88-6491</p>
+              <p class="mkb-cc-desc">Roadside emergencies, towing, battery jump, tyre change and fuel delivery.</p>
+              <span class="mkb-cc-avail always">Available 24/7</span>
+            </article>
+            <article class="mkb-contact-card">
+              <div class="mkb-contact-icon">✉️</div>
+              <h3>Email Claims</h3>
+              <p class="mkb-cc-detail"><a href="mailto:claims@etiqa.com.my" style="color:#1A3263;text-decoration:underline;">claims@etiqa.com.my</a></p>
+              <p class="mkb-cc-desc">For non-urgent claims, document submission and follow-ups.</p>
+              <span class="mkb-cc-avail async">Response within 1 business day</span>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /panel-claim -->
+
+</div><!-- /mkb-page-content -->
+
+
+<!-- CROSS-SELL -->
+<aside class="mkb-crosssell">
+  <div class="content-wrapper">
+    <div class="mkb-section-header">
+      <h2>You May Also Be Interested In</h2>
+      <p>Explore other protection plans available through Maybank.</p>
+    </div>
+    <div class="mkb-crosssell-grid">
+      <article class="mkb-crosssell-card"><div class="mkb-cs-icon">🚗</div><h3>Car Takaful</h3><p>Same comprehensive coverage in a Shariah-compliant structure with mutual contribution and surplus sharing.</p><a href="#">View Car Takaful →</a></article>
+      <article class="mkb-crosssell-card"><div class="mkb-cs-icon">✈️</div><h3>TripCare 360 Travel Insurance</h3><p>Heading overseas? Get covered for medical emergencies, flight delays, and baggage loss via the MAE app.</p><a href="#">View TripCare 360 →</a></article>
+      <article class="mkb-crosssell-card"><div class="mkb-cs-icon">🏠</div><h3>Home Insurance</h3><p>Protect your home and contents from fire, flood, theft and more from just RM111.21/year. Get 15% off online.</p><a href="#">View Home Insurance →</a></article>
+      <article class="mkb-crosssell-card"><div class="mkb-cs-icon">🏍️</div><h3>Motorcycle Insurance</h3><p>Get 10% off via the MAE app. Covers loss, theft and accident damage with 24/7 roadside assistance.</p><a href="#">View Motorcycle Insurance →</a></article>
+    </div>
+  </div>
+</aside>
+
+</div><!-- /mkb-page -->
+
+<!-- ============================================================
+     END: car-insurance.ftl content
+     ============================================================ -->
+
+</main>
+
+<!-- MOCK FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h4>Insurance</h4>
+      <ul>
+        <li><a href="#">Car Insurance</a></li>
+        <li><a href="#">Car Takaful</a></li>
+        <li><a href="#">Home Insurance</a></li>
+        <li><a href="#">Travel Insurance</a></li>
+        <li><a href="#">Motorcycle Insurance</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Personal Banking</h4>
+      <ul>
+        <li><a href="#">Savings Account</a></li>
+        <li><a href="#">Credit Cards</a></li>
+        <li><a href="#">Personal Loans</a></li>
+        <li><a href="#">Fixed Deposits</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Branch Locator</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Security Tips</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">MAE App</a></li>
+        <li><a href="#">Maybank2u</a></li>
+        <li><a href="#">Etiqa+ App</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Malayan Banking Berhad (3813-K). All rights reserved.</span>
+    <span>Member of PIDM. Protected by PIDM up to RM250,000 for each depositor.</span>
+  </div>
+</footer>
+
+<!-- Animation override block -->
+<style>
+  .mkb-btn-primary, .mkb-btn-outline, .mkb-type-toggle a {
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  }
+  .mkb-hero-promo { transition: box-shadow 0.2s ease !important; }
+  .mkb-info-card, .mkb-benefit-card, .mkb-profile-card,
+  .mkb-cashback-card, .mkb-step-card, .mkb-flood-card, .mkb-contact-card {
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+  }
+  .mkb-crosssell-card {
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+  }
+  .mkb-cta-btn { transition: background 0.2s, transform 0.15s !important; }
+</style>
+
+<script>
+(function () {
+  'use strict';
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.mkb-tab-btn').forEach(function (btn) {
+      btn.classList.remove('active');
+      btn.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.mkb-tab-panel').forEach(function (panel) {
+      panel.classList.remove('active');
+    });
+    var activeBtn = document.querySelector('[data-tab="' + tabId + '"]');
+    if (activeBtn) { activeBtn.classList.add('active'); activeBtn.setAttribute('aria-selected', 'true'); }
+    var activePanel = document.getElementById('panel-' + tabId);
+    if (activePanel) activePanel.classList.add('active');
+
+    var content = document.getElementById('mkb-page-content');
+    if (content) {
+      var floatingHeader = document.querySelector('.floating-header');
+      var headerHeight   = floatingHeader ? floatingHeader.getBoundingClientRect().height : 60;
+      var tabBar         = document.querySelector('.mkb-primary-tabs-wrapper');
+      var tabBarHeight   = tabBar ? tabBar.getBoundingClientRect().height : 0;
+      var contentTop     = content.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: contentTop - headerHeight - tabBarHeight, behavior: 'instant' });
+    }
+  }
+
+  document.querySelectorAll('.mkb-tab-btn[data-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () { switchTab(this.getAttribute('data-tab')); });
+  });
+
+  document.querySelectorAll('[data-switchtab]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); switchTab(this.getAttribute('data-switchtab')); });
+  });
+
+  function switchSubTab(btn) {
+    var group    = btn.getAttribute('data-subtab');
+    var targetId = btn.getAttribute('data-subpanel');
+    var parent   = document.getElementById('panel-' + group);
+    if (!parent) return;
+    parent.querySelectorAll('.mkb-sub-nav-btn').forEach(function (b) { b.classList.remove('active'); });
+    parent.querySelectorAll('.mkb-sub-panel').forEach(function (sp) { sp.classList.remove('active'); });
+    btn.classList.add('active');
+    var target = document.getElementById(targetId);
+    if (target) target.classList.add('active');
+  }
+
+  document.querySelectorAll('.mkb-sub-nav-btn[data-subtab]').forEach(function (btn) {
+    btn.addEventListener('click', function () { switchSubTab(this); });
+  });
+
+  document.querySelectorAll('.mkb-faq-q[data-faq]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item   = this.closest('.mkb-faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.mkb-faq-item').forEach(function (el) {
+        el.classList.remove('open');
+        el.querySelector('.mkb-faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) { item.classList.add('open'); this.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  function mkbFmt(val) {
+    var n = val.replace(/[^\d]/g, '');
+    return n ? parseInt(n, 10).toLocaleString('en-MY') : '';
+  }
+  function mkbRaw(val) { return parseFloat(val.replace(/[^\d.]/g, '')) || 0; }
+
+  ['mkb-c-mileage', 'mkb-c-premium'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      var pos = this.selectionStart, old = this.value.length;
+      this.value = mkbFmt(this.value);
+      var diff = this.value.length - old;
+      this.setSelectionRange(pos + diff, pos + diff);
+      mkbCalcRun();
+    });
+  });
+
+  window.mkbCalcRun = function () {
+    var mileage = mkbRaw(document.getElementById('mkb-c-mileage').value);
+    var prem    = mkbRaw(document.getElementById('mkb-c-premium').value);
+    var panel   = document.getElementById('mkb-c-result-panel');
+
+    if (!mileage || !prem) {
+      panel.innerHTML = '<p class="mkb-c-empty">Please enter both your annual mileage and premium to calculate.</p>';
+      return;
+    }
+
+    var rate = 0, pillClass = 't0', label = 'No cashback', tierLabel = 'Above 10,000 km';
+    if      (mileage <= 5000)  { rate = 0.30; pillClass = 't30'; label = '30% Cashback Tier'; tierLabel = 'Below 5,000 km'; }
+    else if (mileage <= 7500)  { rate = 0.20; pillClass = 't20'; label = '20% Cashback Tier'; tierLabel = '5,001 – 7,500 km'; }
+    else if (mileage <= 10000) { rate = 0.10; pillClass = 't10'; label = '10% Cashback Tier'; tierLabel = '7,501 – 10,000 km'; }
+
+    if (rate === 0) {
+      panel.innerHTML = '<span class="mkb-c-tier-pill t0">No cashback</span>'
+        + '<p style="margin:0;font-size:14px;color:#666;line-height:1.6;">You drive more than 10,000 km/year, which is above the cashback threshold.<br><br>Drive fewer km to qualify for up to 30% back.</p>';
+      return;
+    }
+
+    var cashback = prem * rate;
+    var net      = prem - cashback;
+    function fmtRM(n) { return n.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+    panel.innerHTML =
+        '<span class="mkb-c-tier-pill ' + pillClass + '">' + label + '</span>'
+      + '<p class="mkb-c-label" style="margin-bottom:2px;">Your estimated cashback</p>'
+      + '<p class="mkb-c-result-num">RM ' + fmtRM(cashback) + '</p>'
+      + '<p class="mkb-c-result-sub">credited to your bank account</p>'
+      + '<hr class="mkb-c-divider">'
+      + '<div class="mkb-c-row"><span>Annual premium</span><span>RM ' + fmtRM(prem) + '</span></div>'
+      + '<div class="mkb-c-row"><span>Cashback rate</span><span>' + (rate * 100).toFixed(0) + '%</span></div>'
+      + '<div class="mkb-c-row"><span>Mileage bracket</span><span>' + tierLabel + '</span></div>'
+      + '<hr class="mkb-c-divider" style="margin:12px 0;">'
+      + '<div class="mkb-c-row" style="font-size:14px;"><span style="color:#1A1A1A;font-weight:700;">Net effective cost</span><span style="color:#1A1A1A;">RM ' + fmtRM(net) + '</span></div>';
+  };
+
+}());
+</script>
+
+</body>
+</html>
